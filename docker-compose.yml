@@ -9,7 +9,22 @@ services:
     depends_on:
       - mongo
     restart: unless-stopped
-
+  openwa:
+    image: openwa/wa-automate
+    container_name: openwa
+    restart: always
+    ports:
+      - "2785:8002"
+    volumes:
+      - ./openwa-session:/usr/src/app/.sessions
+    command:
+      [
+        "--port", "8002",
+        "--api-key", "your-super-secret-key",
+        "--session-id", "auth-bot",
+        "--multi-device",
+        "--qr-timeout", "0"
+      ]
   mongo:
     image: mongo:7
     container_name: common-auth-mongo
